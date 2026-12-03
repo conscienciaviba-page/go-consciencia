@@ -73,18 +73,6 @@ function inicializarInterfazAuth() {
         iniciarSesion(email, pass);
     });
 
-    const hint = document.createElement('p');
-    hint.id = 'modo-local-hint';
-    hint.style.marginTop = '12px';
-    hint.style.fontSize = '0.85rem';
-    hint.style.textAlign = 'center';
-    hint.style.color = '#4a5568';
-    if (window.VIBA_MODO_LOCAL) {
-        hint.textContent = 'Modo local: entra con demo@consciencia.local y la contraseña demo1234. Los datos se guardan solo en este navegador.';
-    } else {
-        hint.textContent = 'Conectado a Supabase. Use el correo y la contraseña del usuario creado en Authentication.';
-    }
-    document.querySelector('.auth-container').appendChild(hint);
 }
 
 // Inyección dinámica de datos del usuario y botón de salida en el header
