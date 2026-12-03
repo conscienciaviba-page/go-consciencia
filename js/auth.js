@@ -85,7 +85,7 @@ async function inyectarBotonCerrarSesion() {
         const userDiv = document.createElement('div');
         userDiv.className = 'user-badge';
         userDiv.innerHTML = `
-            <span>👤 ${session.user.email}</span>
+            <span>${session.user.email}</span>
             <button type="button" class="btn-danger" id="btn-logout">Salir</button>
         `;
         header.appendChild(userDiv);

@@ -190,6 +190,7 @@ table {
 th, td {
     padding: 10px 12px;
     text-align: left;
+    vertical-align: middle;
     border-bottom: 1px solid var(--border-color);
     font-size: 0.9rem;
 }
@@ -201,8 +202,11 @@ th {
 }
 
 .actions-cell {
-    display: flex;
-    gap: 6px;
+    white-space: nowrap;
+}
+
+.actions-cell button + button {
+    margin-left: 6px;
 }
 
 /* =======================================================
