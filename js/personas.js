@@ -134,21 +134,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function cargarPersonas(filtro = '') {
     try {
-        /* El modelo no guarda created_at en persona; se ordena por id. */
-        let query = supabaseClient.from('personas').select('*').order('id', { ascending: false });
-        if (filtro.trim() !== '') {
-            query = query.or(
-                `nombre_apellidos.ilike.%${filtro}%,email.ilike.%${filtro}%,numero_documento.ilike.%${filtro}%,municipio_residencia.ilike.%${filtro}%`
-            );
-        }
-
-        const [{ data: personas, error }, insc, tall, vals] = await Promise.all([
-            query,
+        /* El modelo no guarda created_at en persona; se ordena por id.
+           numero_documento es bigint: ilike falla en Postgres, así que el
+           filtro de texto se aplica en cliente sobre la lista cargada. */
+        const [{ data: todas, error }, insc, tall, vals] = await Promise.all([
+            supabaseClient.from('personas').select('*').order('id', { ascending: false }),
             supabaseClient.from('inscripciones').select('*'),
             supabaseClient.from('talleres').select('*'),
             supabaseClient.from('valoraciones').select('*')
         ]);
         if (error) throw error;
+
+        const texto = filtro.trim().toLowerCase();
+        const personas = !texto
+            ? (todas || [])
+            : (todas || []).filter(function (persona) {
+                return [
+                    persona.nombre_apellidos,
+                    persona.email,
+                    persona.numero_documento,
+                    persona.municipio_residencia
+                ].some(function (campo) {
+                    return String(campo ?? '').toLowerCase().includes(texto);
+                });
+            });
 
         const actividad = actividadPorPersona(insc.data, tall.data, vals.data);
 
