@@ -23,7 +23,17 @@
         disponibilidades: 'disponibilidad_profesional',
         talleres: 'taller',
         inscripciones: 'inscripcion',
-        valoraciones: 'valoracion'
+        valoraciones: 'valoracion',
+        solicitudes: 'solicitud',
+        solicitud_personas: 'solicitud_persona',
+        solicitud_respuestas: 'solicitud_respuesta',
+        evaluaciones: 'evaluacion',
+        perfiles: 'perfil_usuario',
+        actividades: 'actividad',
+        eventos_adversos: 'evento_adverso',
+        seguimientos: 'seguimiento_proceso',
+        cargos: 'cargo_proceso',
+        pagos: 'pago'
     };
 
     function tablaSql(nombreApp) {
@@ -56,7 +66,17 @@
         disponibilidades: 'viba-local:disponibilidades',
         talleres: 'viba-local:talleres',
         inscripciones: 'viba-local:inscripciones',
-        valoraciones: 'viba-local:valoraciones'
+        valoraciones: 'viba-local:valoraciones',
+        solicitudes: 'viba-local:solicitudes',
+        solicitud_personas: 'viba-local:solicitud_personas',
+        solicitud_respuestas: 'viba-local:solicitud_respuestas',
+        evaluaciones: 'viba-local:evaluaciones',
+        perfiles: 'viba-local:perfiles',
+        actividades: 'viba-local:actividades',
+        eventos_adversos: 'viba-local:eventos_adversos',
+        seguimientos: 'viba-local:seguimientos',
+        cargos: 'viba-local:cargos',
+        pagos: 'viba-local:pagos'
     };
 
     function leer(clave, defecto) {
@@ -161,6 +181,16 @@
         if (!localStorage.getItem(CLAVES.talleres)) guardar(CLAVES.talleres, []);
         if (!localStorage.getItem(CLAVES.inscripciones)) guardar(CLAVES.inscripciones, []);
         if (!localStorage.getItem(CLAVES.valoraciones)) guardar(CLAVES.valoraciones, []);
+        if (!localStorage.getItem(CLAVES.solicitudes)) guardar(CLAVES.solicitudes, []);
+        if (!localStorage.getItem(CLAVES.solicitud_personas)) guardar(CLAVES.solicitud_personas, []);
+        if (!localStorage.getItem(CLAVES.solicitud_respuestas)) guardar(CLAVES.solicitud_respuestas, []);
+        if (!localStorage.getItem(CLAVES.evaluaciones)) guardar(CLAVES.evaluaciones, []);
+        if (!localStorage.getItem(CLAVES.perfiles)) guardar(CLAVES.perfiles, []);
+        if (!localStorage.getItem(CLAVES.actividades)) guardar(CLAVES.actividades, []);
+        if (!localStorage.getItem(CLAVES.eventos_adversos)) guardar(CLAVES.eventos_adversos, []);
+        if (!localStorage.getItem(CLAVES.seguimientos)) guardar(CLAVES.seguimientos, []);
+        if (!localStorage.getItem(CLAVES.cargos)) guardar(CLAVES.cargos, []);
+        if (!localStorage.getItem(CLAVES.pagos)) guardar(CLAVES.pagos, []);
 
         if (!localStorage.getItem(CLAVES.proyectos)) {
             guardar(CLAVES.proyectos, [
@@ -225,8 +255,13 @@
                 });
             }
 
+            if (estado.limite != null) {
+                resultado = resultado.slice(0, estado.limite);
+            }
+
             if (estado.unico) {
                 if (!resultado.length) {
+                    if (estado.unico === 'maybe') return { data: null, error: null };
                     return { data: null, error: { message: 'No se encontró el registro' } };
                 }
                 return { data: { ...resultado[0] }, error: null };
@@ -243,11 +278,16 @@
                 if (!Object.prototype.hasOwnProperty.call(nueva, 'id') &&
                     tabla !== 'formulario_categorias' &&
                     tabla !== 'formulario_servicios_feneser' &&
-                    tabla !== 'formulario_sustancias') {
+                    tabla !== 'formulario_sustancias' &&
+                    tabla !== 'solicitud_personas' &&
+                    tabla !== 'perfiles') {
                     nueva.id = siguienteId(filas);
                 }
                 if (!Object.prototype.hasOwnProperty.call(nueva, 'created_at') &&
-                    (tabla === 'valoraciones' || tabla === 'formularios' || tabla === 'personas')) {
+                    (tabla === 'valoraciones' || tabla === 'formularios' || tabla === 'personas' ||
+                        tabla === 'solicitudes' || tabla === 'evaluaciones' || tabla === 'solicitud_respuestas' ||
+                        tabla === 'actividades' || tabla === 'eventos_adversos' || tabla === 'seguimientos' ||
+                        tabla === 'cargos' || tabla === 'pagos')) {
                     nueva.created_at = new Date().toISOString();
                 }
                 filas.push(nueva);
@@ -291,6 +331,7 @@
             operacion: 'select',
             filtros: [],
             orden: null,
+            limite: null,
             unico: false,
             datos: null
         };
@@ -330,8 +371,16 @@
                 estado.orden = { col, asc: !opciones || opciones.ascending !== false };
                 return consulta;
             },
+            limit(cantidad) {
+                estado.limite = cantidad;
+                return consulta;
+            },
             single() {
                 estado.unico = true;
+                return consulta;
+            },
+            maybeSingle() {
+                estado.unico = 'maybe';
                 return consulta;
             },
             then(resolve, reject) {
@@ -378,6 +427,95 @@
         },
         from(tabla) {
             return crearConsulta(tabla);
+        },
+        async rpc(nombre, args) {
+            asegurarDatos();
+            if (nombre !== 'fn_ingreso_solicitud') {
+                return { data: null, error: { message: 'Función no disponible en modo local' } };
+            }
+            const payload = (args && args.payload) || {};
+            if (!payload.autoriza_datos) {
+                return { data: { ok: false, error: 'Se requiere autorización de tratamiento de datos' }, error: null };
+            }
+            const personaIn = payload.persona || {};
+            const tipo = String(personaIn.tipo_documento || '').toUpperCase();
+            const doc = String(personaIn.numero_documento || '').replace(/\s+/g, '').toUpperCase();
+            const nombres = String(personaIn.nombres || '').trim();
+            const apellidos = String(personaIn.apellidos || '').trim();
+            const nombreCompleto = [nombres, apellidos].filter(Boolean).join(' ');
+            if (!tipo || !doc || !nombreCompleto) {
+                return { data: { ok: false, error: 'Tipo, número de documento y nombre son obligatorios' }, error: null };
+            }
+            const personas = leer(CLAVES.personas, []);
+            let persona = personas.find(function (fila) {
+                return fila.tipo_documento === tipo &&
+                    String(fila.numero_documento_txt || fila.numero_documento || '') === doc;
+            });
+            const reutilizada = !!persona;
+            if (!persona) {
+                persona = {
+                    id: siguienteId(personas),
+                    tipo_documento: tipo,
+                    numero_documento: /^[0-9]{1,15}$/.test(doc) ? Number(doc) : null,
+                    numero_documento_txt: doc,
+                    nombre_apellidos: nombreCompleto,
+                    nombres: nombres,
+                    apellidos: apellidos,
+                    fecha_nacimiento: personaIn.fecha_nacimiento || null,
+                    email: personaIn.email || null,
+                    telefono_txt: personaIn.telefono || null,
+                    municipio_residencia: personaIn.municipio_residencia || null
+                };
+                personas.push(persona);
+            } else {
+                persona.nombres = nombres || persona.nombres;
+                persona.apellidos = apellidos || persona.apellidos;
+                persona.nombre_apellidos = nombreCompleto || persona.nombre_apellidos;
+                persona.email = personaIn.email || persona.email;
+                persona.telefono_txt = personaIn.telefono || persona.telefono_txt;
+            }
+            guardar(CLAVES.personas, personas);
+
+            const solicitudes = leer(CLAVES.solicitudes, []);
+            const id = siguienteId(solicitudes);
+            const servicio = payload.servicio_solicitado === 'SIN_CLARIDAD' ? 'SESION_INFO' : (payload.servicio_solicitado || (payload.canal === 'FENESER' ? 'FENESER' : null));
+            const solicitud = {
+                id: id,
+                codigo_publico: 'SV-' + String(id).padStart(6, '0'),
+                origen: 'EXTERNO',
+                canal_formulario: payload.canal,
+                frente: payload.canal === 'FENESER' ? 'FENESER' : (payload.frente || null),
+                servicio_solicitado: payload.canal === 'FENESER' ? 'FENESER' : servicio,
+                estado: 'RECIBIDA',
+                persona_principal_id: persona.id,
+                solicitante_persona_id: persona.id,
+                autoriza_datos: true,
+                autoriza_investigacion: !!payload.autoriza_investigacion,
+                autoriza_contacto_investigacion: !!payload.autoriza_contacto_investigacion,
+                autoriza_novedades: !!payload.autoriza_novedades,
+                version_formulario: payload.version,
+                resumen_alerta: payload.resumen_alerta || null,
+                created_at: new Date().toISOString()
+            };
+            solicitudes.push(solicitud);
+            guardar(CLAVES.solicitudes, solicitudes);
+            const vinculos = leer(CLAVES.solicitud_personas, []);
+            vinculos.push({ solicitud_id: id, persona_id: persona.id, rol: 'SOLICITANTE' });
+            vinculos.push({ solicitud_id: id, persona_id: persona.id, rol: 'BENEFICIARIO' });
+            guardar(CLAVES.solicitud_personas, vinculos);
+            const respuestas = leer(CLAVES.solicitud_respuestas, []);
+            (payload.respuestas || []).forEach(function (item) {
+                respuestas.push({
+                    id: siguienteId(respuestas),
+                    solicitud_id: id,
+                    bloque: item.bloque,
+                    pregunta_codigo: item.pregunta,
+                    valor_texto: item.valor_texto,
+                    valor_json: item.valor_json || null
+                });
+            });
+            guardar(CLAVES.solicitud_respuestas, respuestas);
+            return { data: { ok: true, codigo_publico: solicitud.codigo_publico, persona_reutilizada: reutilizada }, error: null };
         }
     };
 })();

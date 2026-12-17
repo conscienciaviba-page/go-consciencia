@@ -92,6 +92,8 @@ function personaPorId(id) {
 function nombrePersona(id) {
     const persona = personaPorId(id);
     if (!persona) return '—';
+    const modelo = window.VIBA_MODELO;
+    if (modelo) return modelo.documentoVisible(persona) + ' · ' + modelo.nombreVisible(persona);
     return persona.tipo_documento + ' ' + persona.numero_documento + ' · ' + persona.nombre_apellidos;
 }
 

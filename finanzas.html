@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzas · Consciencia VIBA</title>
+    <link rel="stylesheet" href="css/styles.css?v=20261215fasef">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabaseClient.js?v=20261215fasef"></script>
+    <script>
+        (async () => {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) window.location.replace('login.html');
+        })();
+    </script>
+</head>
+<body data-pagina="finanzas">
+    <header id="app-header"></header>
+    <main class="container una-columna">
+        <section class="card">
+            <h2>Cargos y saldos</h2>
+            <p class="lead">El valor acordado se toma del proceso. La persona, el documento y el servicio ya están en la solicitud: no se vuelven a digitar. El saldo baja cuando el pago queda verificado.</p>
+            <div class="form-grid filtros-bandeja">
+                <div class="form-group">
+                    <label for="filtro-busqueda">Buscar código o persona</label>
+                    <input type="text" id="filtro-busqueda" placeholder="SV-000002 o nombre">
+                </div>
+                <div class="form-group">
+                    <label for="filtro-estado">Estado del cargo</label>
+                    <select id="filtro-estado"></select>
+                </div>
+                <div class="form-group">
+                    <label for="filtro-servicio">Servicio</label>
+                    <select id="filtro-servicio"></select>
+                </div>
+            </div>
+            <p id="aviso-fin" class="aviso"></p>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Persona</th>
+                            <th>Servicio</th>
+                            <th>Valor acordado</th>
+                            <th>Verificado</th>
+                            <th>Saldo</th>
+                            <th>Cargo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fin-body">
+                        <tr><td colspan="8">Cargando…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card" id="detalle-card" hidden>
+            <h2 id="detalle-titulo">Proceso</h2>
+            <p class="lead" id="detalle-lead">Abre un proceso para asignar el valor y registrar el pago.</p>
+            <div class="detalle-grid" id="detalle-datos"></div>
+
+            <h3>Valor acordado</h3>
+            <form id="cargo-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cargo-servicio">Servicio</label>
+                        <select id="cargo-servicio"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cargo-valor">Valor acordado COP *</label>
+                        <input type="number" id="cargo-valor" min="0" step="1" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="cargo-nota">Nota administrativa</label>
+                        <input type="text" id="cargo-nota" placeholder="Ajuste, aporte voluntario o condición">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary">Guardar valor</button>
+                    <button type="button" class="btn-secondary" id="btn-condonar">Condonar saldo</button>
+                </div>
+            </form>
+
+            <h3>Registrar pago</h3>
+            <p class="lead">Si administración ya identificó el movimiento, puede dejarlo verificado. Si solo hay un reporte, queda pendiente de verificación.</p>
+            <form id="pago-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pago-medio">Medio *</label>
+                        <select id="pago-medio" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pago-fecha">Fecha *</label>
+                        <input type="date" id="pago-fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pago-bruto">Valor bruto COP *</label>
+                        <input type="number" id="pago-bruto" min="1" step="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pago-comision">Comisión COP</label>
+                        <input type="number" id="pago-comision" min="0" step="1" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="pago-referencia">Referencia o identificador</label>
+                        <input type="text" id="pago-referencia" placeholder="Referencia, Bold o PayPal">
+                    </div>
+                    <div class="form-group">
+                        <label for="pago-cuenta">Cuenta o llave receptora</label>
+                        <input type="text" id="pago-cuenta">
+                    </div>
+                    <div class="form-group">
+                        <label for="pago-responsable">Responsable, si es efectivo</label>
+                        <select id="pago-responsable"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pago-moneda">Moneda original, si aplica</label>
+                        <input type="text" id="pago-moneda" placeholder="USD">
+                    </div>
+                    <div class="form-group">
+                        <label for="pago-original">Valor original</label>
+                        <input type="number" id="pago-original" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="pago-tasa">Tasa de conversión</label>
+                        <input type="number" id="pago-tasa" min="0" step="0.000001">
+                    </div>
+                    <div class="form-group full">
+                        <label class="opcion-check"><input type="checkbox" id="pago-verificado" checked> Dejar verificado</label>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary">Registrar pago</button>
+                    <button type="button" class="btn-secondary" id="btn-cerrar-detalle">Cerrar detalle</button>
+                </div>
+            </form>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Medio</th>
+                            <th>Referencia</th>
+                            <th>Bruto</th>
+                            <th>Comisión</th>
+                            <th>Neto</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pago-body">
+                        <tr><td colspan="8">Sin pagos.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Donaciones</h2>
+            <p class="lead">Registro independiente. Puede existir sin solicitud de acompañamiento.</p>
+            <form id="donacion-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="don-nombre">Nombre *</label>
+                        <input type="text" id="don-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="don-documento">Documento</label>
+                        <input type="text" id="don-documento">
+                    </div>
+                    <div class="form-group">
+                        <label for="don-email">Correo</label>
+                        <input type="email" id="don-email">
+                    </div>
+                    <div class="form-group">
+                        <label for="don-medio">Medio *</label>
+                        <select id="don-medio" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="don-fecha">Fecha *</label>
+                        <input type="date" id="don-fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="don-valor">Valor COP *</label>
+                        <input type="number" id="don-valor" min="1" step="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="don-referencia">Referencia</label>
+                        <input type="text" id="don-referencia">
+                    </div>
+                    <div class="form-group full">
+                        <label class="opcion-check"><input type="checkbox" id="don-verificado" checked> Dejar verificada</label>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary">Registrar donación</button>
+                </div>
+            </form>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Donante</th>
+                            <th>Medio</th>
+                            <th>Referencia</th>
+                            <th>Valor</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="don-body">
+                        <tr><td colspan="7">Sin donaciones.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Listado para contabilidad</h2>
+            <p class="lead">Solo movimientos verificados. La facturación la hace la contadora con este listado. No se emite factura desde aquí.</p>
+            <div class="btn-group">
+                <button type="button" class="btn-secondary" id="btn-csv">Descargar listado</button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Código</th>
+                            <th>Persona o donante</th>
+                            <th>Documento</th>
+                            <th>Servicio</th>
+                            <th>Medio</th>
+                            <th>Referencia</th>
+                            <th>Bruto</th>
+                            <th>Comisión</th>
+                            <th>Neto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="conta-body">
+                        <tr><td colspan="11">Sin movimientos verificados.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="js/catalogos.js?v=20261215fasef"></script>
+    <script src="js/modelo.js?v=20261215fasef"></script>
+    <script src="js/nav.js?v=20261215fasef"></script>
+    <script src="js/auth.js?v=20261215fasef"></script>
+    <script src="js/finanzas.js?v=20261215fasef"></script>
+</body>
+</html>

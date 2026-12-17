@@ -6,9 +6,13 @@
 
     const enlaces = [
         ['personas', 'index.html', 'Personas'],
+        ['solicitudes', 'solicitudes.html', 'Solicitudes'],
+        ['acompanamiento', 'acompanamiento.html', 'Acompañamiento'],
+        ['finanzas', 'finanzas.html', 'Finanzas'],
         ['formularios', 'formularios.html', 'Formularios'],
         ['talleres', 'talleres.html', 'Talleres'],
-        ['valoraciones', 'valoraciones.html', 'Valoraciones']
+        ['valoraciones', 'valoraciones.html', 'Valoraciones'],
+        ['ingreso', 'ingreso.html', 'Ingreso']
     ];
 
     const nav = enlaces.map(function (item) {

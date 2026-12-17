@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personas · Consciencia VIBA</title>
-    <link rel="stylesheet" href="css/styles.css?v=20261203tabla">
+    <link rel="stylesheet" href="css/styles.css?v=20261215fasef">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/supabaseClient.js?v=20261106paso7"></script>
+    <script src="js/supabaseClient.js?v=20261215fasef"></script>
     <script>
         (async () => {
             const { data: { session } } = await supabaseClient.auth.getSession();
@@ -20,7 +20,7 @@
     <main class="container una-columna">
         <section class="card">
             <h2 id="form-title">Registrar persona</h2>
-            <p class="lead">La persona se reconoce por tipo y número de documento. La edad se calcula con la fecha de nacimiento y no se digita.</p>
+            <p class="lead">La persona se reconoce por tipo y número de documento. El número se guarda como texto. La edad se calcula con la fecha de nacimiento y no se digita.</p>
             <form id="persona-form">
                 <input type="hidden" id="persona-id">
                 <div class="form-grid">
@@ -30,19 +30,51 @@
                     </div>
                     <div class="form-group">
                         <label for="numero_documento">Número de documento *</label>
-                        <input type="text" id="numero_documento" inputmode="numeric" required placeholder="Sin puntos ni espacios">
-                    </div>
-                    <div class="form-group full">
-                        <label for="nombre_apellidos">Apellidos y nombres *</label>
-                        <input type="text" id="nombre_apellidos" required placeholder="Apellidos y nombres">
+                        <input type="text" id="numero_documento" required placeholder="Sin puntos ni espacios">
                     </div>
                     <div class="form-group">
-                        <label for="sexo">Sexo</label>
+                        <label for="pais_documento">País del documento</label>
+                        <input type="text" id="pais_documento" placeholder="Colombia">
+                    </div>
+                    <div class="form-group">
+                        <label for="nombres">Nombres *</label>
+                        <input type="text" id="nombres" required placeholder="Nombres">
+                    </div>
+                    <div class="form-group">
+                        <label for="apellidos">Apellidos</label>
+                        <input type="text" id="apellidos" placeholder="Apellidos">
+                    </div>
+                    <div class="form-group full">
+                        <label for="nombre_apellidos">Nombre completo (legado)</label>
+                        <input type="text" id="nombre_apellidos" placeholder="Se arma con nombres y apellidos">
+                    </div>
+                    <div class="form-group">
+                        <label for="sexo">Sexo (catálogo actual)</label>
                         <select id="sexo"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sexo_al_nacer">Sexo al nacer</label>
+                        <select id="sexo_al_nacer"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="genero">Género</label>
+                        <select id="genero"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="genero_otro">Género (otro)</label>
+                        <input type="text" id="genero_otro">
                     </div>
                     <div class="form-group">
                         <label for="fecha_nacimiento">Fecha de nacimiento</label>
                         <input type="date" id="fecha_nacimiento">
+                    </div>
+                    <div class="form-group">
+                        <label for="pais_residencia">País de residencia</label>
+                        <input type="text" id="pais_residencia" placeholder="Colombia">
+                    </div>
+                    <div class="form-group">
+                        <label for="departamento_residencia">Departamento</label>
+                        <input type="text" id="departamento_residencia" placeholder="Antioquia">
                     </div>
                     <div class="form-group">
                         <label for="municipio_residencia">Municipio de residencia</label>
@@ -51,6 +83,18 @@
                     <div class="form-group">
                         <label for="ocupacion">Ocupación</label>
                         <input type="text" id="ocupacion">
+                    </div>
+                    <div class="form-group">
+                        <label for="educacion">Educación</label>
+                        <select id="educacion"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="situacion_laboral">Situación laboral</label>
+                        <select id="situacion_laboral"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="estado_civil">Estado civil</label>
+                        <select id="estado_civil"></select>
                     </div>
                     <div class="form-group full">
                         <label for="direccion_residencia">Dirección de residencia</label>
@@ -83,7 +127,7 @@
                         <tr>
                             <th>Nombre</th>
                             <th>Documento</th>
-                            <th>Sexo</th>
+                            <th>Sexo / género</th>
                             <th>Edad</th>
                             <th>Municipio</th>
                             <th>Talleres</th>
@@ -100,9 +144,10 @@
         </section>
     </main>
 
-    <script src="js/catalogos.js?v=20261106paso7"></script>
-    <script src="js/nav.js"></script>
-    <script src="js/auth.js?v=20261203"></script>
-    <script src="js/personas.js?v=20261203filtro"></script>
+    <script src="js/catalogos.js?v=20261215fasef"></script>
+    <script src="js/modelo.js?v=20261215fasef"></script>
+    <script src="js/nav.js?v=20261215fasef"></script>
+    <script src="js/auth.js?v=20261215fasef"></script>
+    <script src="js/personas.js?v=20261215fasef"></script>
 </body>
 </html>

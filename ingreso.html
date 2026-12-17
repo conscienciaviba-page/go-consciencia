@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Solicitud de acompañamiento · Consciencia VIBA</title>
+    <link rel="stylesheet" href="css/styles.css?v=20261216movil">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabaseClient.js?v=20261215bloques"></script>
+</head>
+<body class="ingreso-publico" data-canal="UNIFICADO">
+    <header class="ingreso-header">
+        <div class="brand">
+            <strong>Consciencia VIBA</strong>
+            <span>Formulario unificado de ingreso</span>
+        </div>
+        <nav class="ingreso-enlaces">
+            <a href="login.html">Regresar al inicio</a>
+            <a href="ingreso-feneser.html">Ir a FeneSer</a>
+            <a href="pago.html">Reportar pago</a>
+        </nav>
+    </header>
+    <main class="container una-columna ingreso-main">
+        <section class="card">
+            <h2>Queremos conocerte</h2>
+            <p class="lead">Este formulario no implica aprobación automática para un acompañamiento. Recoge identificación, servicio, motivaciones, antecedentes, bienestar, redes de apoyo y autorizaciones. Las narrativas sensibles son facultativas; si faltan, el equipo las revisa.</p>
+            <ol class="ingreso-pasos">
+                <li data-paso-ind="0">Autorización</li>
+                <li data-paso-ind="1">Identificación</li>
+                <li data-paso-ind="2">Servicio</li>
+                <li data-paso-ind="3">Motivación</li>
+                <li data-paso-ind="4">Salud</li>
+                <li data-paso-ind="5">Medicamentos</li>
+                <li data-paso-ind="6">Consumo</li>
+                <li data-paso-ind="7">Bienestar</li>
+                <li data-paso-ind="8">Pérdidas</li>
+                <li data-paso-ind="9">Apoyo</li>
+                <li data-paso-ind="10">Envío</li>
+            </ol>
+            <form id="ingreso-form">
+                <div data-paso="0">
+                    <h3>53. Autorización para el tratamiento de datos personales y sensibles</h3>
+                    <p class="autorizacion-texto">Autorizo expresamente a la Fundación ConscienciaVIBA para recolectar, almacenar, actualizar y utilizar mis datos personales y sensibles, incluyendo información relacionada con mi salud física y mental, antecedentes farmacológicos, consumo de sustancias psicoactivas y aspectos de mi vida personal, con las siguientes finalidades: gestionar mi solicitud de ingreso; orientarme hacia los servicios y acompañamientos de la Fundación; evaluar, preparar y realizar el seguimiento de mis acompañamientos; gestionar citas, comunicaciones, pagos y facturación; contactar a la persona registrada como contacto de emergencia cuando sea necesario para mi seguridad y bienestar; dar cumplimiento a las obligaciones legales y administrativas aplicables. Comprendo que esta información será tratada de manera confidencial y que su acceso estará restringido a las personas autorizadas. Declaro que he sido informado/a sobre las finalidades del tratamiento, los derechos que me corresponden como titular y el carácter facultativo de las respuestas relacionadas con datos sensibles.</p>
+                    <label class="opcion-check"><input type="radio" name="autoriza_datos" value="SI"> Sí, autorizo</label>
+                    <label class="opcion-check"><input type="radio" name="autoriza_datos" value="NO"> No autorizo</label>
+                    <div class="btn-group"><button type="button" class="btn-primary" data-siguiente>Continuar</button></div>
+                </div>
+
+                <div data-paso="1" hidden>
+                    <h3>01. Identificación y caracterización</h3>
+                    <div class="form-grid">
+                        <div class="form-group"><label for="nombres">1. Nombres *</label><input id="nombres"></div>
+                        <div class="form-group"><label for="apellidos">2. Apellidos *</label><input id="apellidos"></div>
+                        <div class="form-group"><label for="tipo_documento">3. Tipo de documento *</label><select id="tipo_documento"></select></div>
+                        <div class="form-group" id="tipo_documento_otro_wrap" hidden><label for="tipo_documento_otro">¿Cuál? *</label><input id="tipo_documento_otro"></div>
+                        <div class="form-group"><label for="numero_documento">4. Número de documento *</label><input id="numero_documento"></div>
+                        <div class="form-group"><label for="pais_documento">País del documento</label><input id="pais_documento" placeholder="Colombia"></div>
+                        <div class="form-group"><label for="fecha_nacimiento">5. Fecha de nacimiento *</label><input type="date" id="fecha_nacimiento"></div>
+                        <div class="form-group"><label>Edad calculada</label><p id="edad-calculada" class="lead">Se calcula al continuar</p></div>
+                        <div class="form-group"><label for="sexo_al_nacer">6. Sexo asignado al nacer *</label><select id="sexo_al_nacer"></select></div>
+                        <div class="form-group"><label for="genero">7. Género *</label><select id="genero"></select></div>
+                        <div class="form-group" id="genero_otro_wrap" hidden><label for="genero_otro">¿Cuál? *</label><input id="genero_otro"></div>
+                        <div class="form-group"><label for="pais_residencia">8. País *</label><input id="pais_residencia" value="Colombia"></div>
+                        <div class="form-group"><label for="departamento_residencia">Departamento, estado o provincia</label><input id="departamento_residencia"></div>
+                        <div class="form-group"><label for="municipio_residencia">Ciudad o municipio *</label><input id="municipio_residencia"></div>
+                        <div class="form-group full"><label for="direccion_residencia">Dirección exacta *</label><input id="direccion_residencia"></div>
+                        <div class="form-group"><label for="telefono">9. Celular o WhatsApp con indicativo *</label><input id="telefono" placeholder="573001112233"></div>
+                        <div class="form-group"><label for="email">10. Correo electrónico *</label><input type="email" id="email"></div>
+                        <div class="form-group"><label for="estado_civil">11. Estado civil o situación de pareja *</label><select id="estado_civil"></select></div>
+                        <div class="form-group" id="estado_civil_otro_wrap" hidden><label for="estado_civil_otro">¿Cuál?</label><input id="estado_civil_otro"></div>
+                        <div class="form-group"><label for="educacion">12. Máximo nivel educativo *</label><select id="educacion"></select></div>
+                        <div class="form-group"><label for="situacion_laboral">13. Situación ocupacional *</label><select id="situacion_laboral"></select></div>
+                        <div class="form-group" id="situacion_laboral_otro_wrap" hidden><label for="situacion_laboral_otro">¿Cuál?</label><input id="situacion_laboral_otro"></div>
+                        <div class="form-group full"><label for="ocupacion">14. Profesión, oficio u ocupación *</label><input id="ocupacion"></div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="2" hidden>
+                    <h3>02. Servicio de interés</h3>
+                    <div class="form-grid">
+                        <div class="form-group full"><label for="como_conocio">15. ¿Cómo conociste ConscienciaVIBA? *</label><select id="como_conocio"></select></div>
+                        <div class="form-group full" id="como_conocio_otro_wrap" hidden><label for="como_conocio_otro">¿Cuál? *</label><input id="como_conocio_otro"></div>
+                        <div class="form-group full"><label for="servicio_interes">16. ¿En cuál servicio o acompañamiento estás interesado? *</label><select id="servicio_interes"></select></div>
+                        <div class="form-group full" id="servicio_interes_otro_wrap" hidden><label for="servicio_otro">¿Cuál? *</label><input id="servicio_otro"></div>
+                    </div>
+                    <p>17. ¿Has participado anteriormente en algún acompañamiento de ConscienciaVIBA? *</p>
+                    <label class="opcion-check"><input type="radio" name="participo_antes" value="S"> Sí</label>
+                    <label class="opcion-check"><input type="radio" name="participo_antes" value="N"> No</label>
+                    <div id="bloque-previos" hidden>
+                        <p>17.1. ¿En cuáles has participado?</p>
+                        <div id="lista-previos" class="opciones-multi"></div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="3" hidden>
+                    <h3>03. Motivaciones y expectativas</h3>
+                    <div id="bloque-03"></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="4" hidden>
+                    <h3>04. Antecedentes de salud física y mental</h3>
+                    <div id="bloque-04"></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="5" hidden>
+                    <h3>05. Antecedentes farmacológicos</h3>
+                    <p class="ingreso-nota">No suspendas ni modifiques tus medicamentos por iniciativa propia para participar en un acompañamiento.</p>
+                    <div id="bloque-05"></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="6" hidden>
+                    <h3>06. Consumo de sustancias psicoactivas y experiencias previas</h3>
+                    <p class="ingreso-nota">Nos interesa conocer tu relación con las sustancias y tus experiencias previas, sin temor a ser juzgado/a. Esto no es un instrumento diagnóstico.</p>
+                    <div id="bloque-06"></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="7" hidden>
+                    <h3>07. Bienestar físico y emocional</h3>
+                    <div id="bloque-07"></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="8" hidden>
+                    <h3>08. Relación con la muerte, las pérdidas y la finitud</h3>
+                    <p class="ingreso-nota">Puedes compartir aquello con lo que te sientas cómodo. Estas respuestas no se usan como diagnóstico.</p>
+                    <div id="bloque-08"></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="9" hidden>
+                    <h3>09. Redes de apoyo y contacto de emergencia</h3>
+                    <div id="bloque-09"></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="10" hidden>
+                    <h3>10. Autorizaciones voluntarias y declaración</h3>
+                    <p>54. Uso de información con fines de investigación. Es voluntaria y no condiciona el acceso.</p>
+                    <label class="opcion-check"><input type="radio" name="autoriza_investigacion" value="SI"> Sí, autorizo</label>
+                    <label class="opcion-check"><input type="radio" name="autoriza_investigacion" value="NO"> No autorizo</label>
+                    <p>55. ¿Autorizas contacto para invitarte a futuros proyectos de investigación?</p>
+                    <label class="opcion-check"><input type="radio" name="autoriza_contacto_inv" value="SI"> Sí</label>
+                    <label class="opcion-check"><input type="radio" name="autoriza_contacto_inv" value="NO"> No</label>
+                    <p>56. ¿Deseas recibir información sobre las actividades de ConscienciaVIBA?</p>
+                    <label class="opcion-check"><input type="radio" name="autoriza_novedades" value="SI"> Sí, deseo recibir información</label>
+                    <label class="opcion-check"><input type="radio" name="autoriza_novedades" value="NO"> No deseo recibir información</label>
+                    <label class="opcion-check"><input type="checkbox" id="declaracion"> 57. Declaro que la información es voluntaria y sincera, y comprendo que el envío no implica aprobación automática.</label>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="submit" class="btn-primary">Enviar solicitud</button>
+                    </div>
+                </div>
+                <p id="ingreso-aviso" class="aviso"></p>
+            </form>
+            <div id="ingreso-ok" hidden>
+                <h3>Solicitud recibida</h3>
+                <p>El equipo revisará la información y se pondrá en contacto. Conserva este código:</p>
+                <p class="codigo-publico" id="codigo-publico"></p>
+                <p class="ingreso-volver"><a href="login.html">Regresar al inicio</a></p>
+            </div>
+        </section>
+    </main>
+    <script src="js/catalogos.js?v=20261215bloques"></script>
+    <script src="js/modelo.js?v=20261215bloques"></script>
+    <script src="js/auth.js?v=20261215bloques"></script>
+    <script src="js/ingreso-bloques.js?v=20261215bloques"></script>
+    <script src="js/ingreso.js?v=20261215bloques"></script>
+</body>
+</html>

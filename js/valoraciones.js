@@ -103,7 +103,8 @@ function porId(lista, id) {
 
 function nombrePersona(id) {
     const persona = porId(personas, id);
-    return persona ? persona.nombre_apellidos : 'Persona ' + id;
+    if (!persona) return 'Persona ' + id;
+    return window.VIBA_MODELO ? window.VIBA_MODELO.nombreVisible(persona) : persona.nombre_apellidos;
 }
 
 function nombreProfesional(id) {
@@ -135,7 +136,8 @@ function opcionesProfesional(incluirId) {
 
 function pintarPersonas() {
     const opciones = personas.map(function (persona) {
-        return [String(persona.id), persona.nombre_apellidos];
+        const nombre = window.VIBA_MODELO ? window.VIBA_MODELO.nombreVisible(persona) : persona.nombre_apellidos;
+        return [String(persona.id), nombre];
     });
     llenarSelect(personaSelect, opciones, personas.length ? 'Seleccione' : 'Primero registre una persona');
 }

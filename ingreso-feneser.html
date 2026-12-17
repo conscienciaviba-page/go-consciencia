@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Solicitud FeneSer · Consciencia VIBA</title>
+    <link rel="stylesheet" href="css/styles.css?v=20261216movil">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabaseClient.js?v=20261215bloques"></script>
+</head>
+<body class="ingreso-publico" data-canal="FENESER">
+    <header class="ingreso-header">
+        <div class="brand">
+            <strong>FeneSer · Acompañar el partir</strong>
+            <span>Formulario de ingreso · Fundación ConscienciaVIBA</span>
+        </div>
+        <nav class="ingreso-enlaces">
+            <a href="login.html">Regresar al inicio</a>
+            <a href="ingreso.html">Formulario unificado</a>
+            <a href="pago.html">Reportar pago</a>
+        </nav>
+    </header>
+    <main class="container una-columna ingreso-main">
+        <section class="card">
+            <h2>Solicitud de acompañamiento</h2>
+            <p class="lead">FeneSer no sustituye la atención médica ni atiende urgencias. El formulario recoge quién diligencia, el servicio, la situación, el contexto familiar, las necesidades y la relación con la muerte. Varias respuestas son facultativas.</p>
+            <ol class="ingreso-pasos">
+                <li data-paso-ind="0">Autorización</li>
+                <li data-paso-ind="1">Solicitante</li>
+                <li data-paso-ind="2">Servicio</li>
+                <li data-paso-ind="3">Situación</li>
+                <li data-paso-ind="4">Familia</li>
+                <li data-paso-ind="5">Necesidades</li>
+                <li data-paso-ind="6">Muerte</li>
+                <li data-paso-ind="7">Envío</li>
+            </ol>
+            <form id="ingreso-form">
+                <div data-paso="0">
+                    <h3>41. Autorización para el tratamiento de datos personales y sensibles</h3>
+                    <p class="autorizacion-texto">Autorizo expresamente a la Fundación ConscienciaVIBA para recolectar, almacenar, actualizar y utilizar mis datos personales y sensibles, incluyendo información relacionada con mi salud, situación familiar, estado emocional, creencias y aspectos de mi vida personal, para gestionar mi solicitud de ingreso a FeneSer, orientarme, evaluar y hacer seguimiento, y cumplir obligaciones legales. Comprendo el carácter confidencial de estos datos y el carácter facultativo de las respuestas sensibles.</p>
+                    <label class="opcion-check"><input type="radio" name="autoriza_datos" value="SI"> Sí, autorizo</label>
+                    <label class="opcion-check"><input type="radio" name="autoriza_datos" value="NO"> No autorizo</label>
+                    <div class="btn-group"><button type="button" class="btn-primary" data-siguiente>Continuar</button></div>
+                </div>
+
+                <div data-paso="1" hidden>
+                    <h3>01. Datos de la persona que diligencia</h3>
+                    <div class="form-grid">
+                        <div class="form-group"><label for="nombres">1. Nombres *</label><input id="nombres"></div>
+                        <div class="form-group"><label for="apellidos">2. Apellidos *</label><input id="apellidos"></div>
+                        <div class="form-group"><label for="tipo_documento">3. Tipo de documento *</label><select id="tipo_documento"></select></div>
+                        <div class="form-group" id="tipo_documento_otro_wrap" hidden><label for="tipo_documento_otro">¿Cuál? *</label><input id="tipo_documento_otro"></div>
+                        <div class="form-group"><label for="numero_documento">4. Número de documento *</label><input id="numero_documento"></div>
+                        <div class="form-group"><label for="fecha_nacimiento">5. Fecha de nacimiento *</label><input type="date" id="fecha_nacimiento"></div>
+                        <div class="form-group"><label for="pais_residencia">6. País *</label><input id="pais_residencia" value="Colombia"></div>
+                        <div class="form-group"><label for="departamento_residencia">Departamento</label><input id="departamento_residencia"></div>
+                        <div class="form-group"><label for="municipio_residencia">Ciudad o municipio *</label><input id="municipio_residencia"></div>
+                        <div class="form-group"><label for="telefono">7. Celular o WhatsApp con indicativo *</label><input id="telefono" placeholder="573001112233"></div>
+                        <div class="form-group"><label for="email">8. Correo electrónico *</label><input type="email" id="email"></div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="2" hidden>
+                    <h3>02. Servicio de interés y destinatario</h3>
+                    <div class="form-grid">
+                        <div class="form-group full"><label for="como_conocio">9. ¿Cómo conociste ConscienciaVIBA o FeneSer? *</label><select id="como_conocio"></select></div>
+                        <div class="form-group full" id="como_conocio_otro_wrap" hidden><label for="como_conocio_otro">¿Cuál? *</label><input id="como_conocio_otro"></div>
+                        <div class="form-group full"><label for="servicio_feneser">10. ¿En cuál servicio de FeneSer estás interesado/a? *</label><select id="servicio_feneser"></select></div>
+                    </div>
+                    <p>11. ¿Eres tú quien está afrontando un proceso de final de vida? *</p>
+                    <label class="opcion-check"><input type="radio" name="final_vida_propio" value="S"> Sí</label>
+                    <label class="opcion-check"><input type="radio" name="final_vida_propio" value="N"> No</label>
+                    <div id="bloque-tercero" hidden>
+                        <div class="form-group"><label for="relacion_feneser">11.1 Relación con la persona *</label><select id="relacion_feneser"></select></div>
+                        <div class="form-group" id="relacion_feneser_otro_wrap" hidden><label for="relacion_feneser_otro">¿Cuál?</label><input id="relacion_feneser_otro"></div>
+                        <p>42. ¿Cuentas con autorización de la persona para compartir su información? *</p>
+                        <label class="opcion-check"><input type="radio" name="base_tercero" value="SI"> Sí</label>
+                        <label class="opcion-check"><input type="radio" name="base_tercero" value="NO"> No</label>
+                        <label class="opcion-check"><input type="radio" name="base_tercero" value="REPRESENTACION"> Cuento con representación legal acreditada</label>
+                        <label class="opcion-check"><input type="radio" name="base_tercero" value="NO_PUEDE"> Su condición actual no le permite expresar su autorización</label>
+                        <div class="form-group"><label for="beneficiario_nombre">Nombre de la persona en final de vida (solo si hay base jurídica)</label><input id="beneficiario_nombre"></div>
+                        <p>13. ¿La persona conoce esta solicitud? *</p>
+                        <label class="opcion-check"><input type="radio" name="conoce_solicitud" value="SI"> Sí</label>
+                        <label class="opcion-check"><input type="radio" name="conoce_solicitud" value="NO"> No</label>
+                        <label class="opcion-check"><input type="radio" name="conoce_solicitud" value="NO_SEGURO"> No estoy seguro/a</label>
+                        <label class="opcion-check"><input type="radio" name="conoce_solicitud" value="NO_PUEDE"> Su condición no le permite conocerla</label>
+                    </div>
+                    <p>12. ¿Quiénes necesitan acompañamiento? *</p>
+                    <div id="lista-destinatario" class="opciones-multi"></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="3" hidden>
+                    <h3>03. Datos y situación actual de la persona en proceso de final de vida</h3>
+                    <div id="bloque-03"></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="4" hidden>
+                    <h3>04. Contexto familiar, redes de apoyo y autonomía</h3>
+                    <div id="bloque-04"></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="5" hidden>
+                    <h3>05. Necesidades, preocupaciones y expectativas</h3>
+                    <div id="bloque-05"></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="6" hidden>
+                    <h3>06. Tu relación con la muerte y el morir</h3>
+                    <p class="ingreso-nota">Estas respuestas pertenecen a quien diligencia. Puedes omitirlas.</p>
+                    <div id="bloque-06"></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="button" class="btn-primary" data-siguiente>Continuar</button>
+                    </div>
+                </div>
+
+                <div data-paso="7" hidden>
+                    <h3>07. Autorizaciones voluntarias y declaración</h3>
+                    <p>43. Uso de información con fines de investigación.</p>
+                    <label class="opcion-check"><input type="radio" name="autoriza_investigacion" value="SI"> Sí, autorizo</label>
+                    <label class="opcion-check"><input type="radio" name="autoriza_investigacion" value="NO"> No autorizo</label>
+                    <p>44. Contacto para futuros proyectos de investigación.</p>
+                    <label class="opcion-check"><input type="radio" name="autoriza_contacto_inv" value="SI"> Sí</label>
+                    <label class="opcion-check"><input type="radio" name="autoriza_contacto_inv" value="NO"> No</label>
+                    <p>45. Información sobre actividades de ConscienciaVIBA.</p>
+                    <label class="opcion-check"><input type="radio" name="autoriza_novedades" value="SI"> Sí, deseo recibir información</label>
+                    <label class="opcion-check"><input type="radio" name="autoriza_novedades" value="NO"> No deseo recibir información</label>
+                    <label class="opcion-check"><input type="checkbox" id="declaracion"> 46. Declaro que la información es voluntaria y sincera, y que el envío no implica aprobación automática.</label>
+                    <div class="btn-group">
+                        <button type="button" class="btn-secondary" data-atras>Atrás</button>
+                        <button type="submit" class="btn-primary">Enviar solicitud</button>
+                    </div>
+                </div>
+                <p id="ingreso-aviso" class="aviso"></p>
+            </form>
+            <div id="ingreso-ok" hidden>
+                <h3>Solicitud recibida</h3>
+                <p>El equipo de FeneSer revisará la información y se pondrá en contacto. Conserva este código:</p>
+                <p class="codigo-publico" id="codigo-publico"></p>
+                <p class="ingreso-volver"><a href="login.html">Regresar al inicio</a></p>
+            </div>
+        </section>
+    </main>
+    <script src="js/catalogos.js?v=20261215bloques"></script>
+    <script src="js/modelo.js?v=20261215bloques"></script>
+    <script src="js/auth.js?v=20261215bloques"></script>
+    <script src="js/ingreso-bloques.js?v=20261215bloques"></script>
+    <script src="js/ingreso.js?v=20261215bloques"></script>
+</body>
+</html>

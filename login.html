@@ -2,36 +2,82 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- El ancho del dispositivo y el área segura evitan recortes en Android e iOS. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <!-- Color de la barra del navegador, alineado con el fondo del inicio. -->
+    <meta name="theme-color" content="#fffdf9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>Acceso al Sistema</title>
-    <link rel="stylesheet" href="css/styles.css?v=20261203tabla">
+    <link rel="stylesheet" href="css/styles.css?v=20261217aviso">
+    <!-- Cliente oficial de Supabase. El acceso sigue en js/auth.js. -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
-    <div class="auth-container card">
-        <h2 style="text-align: center; margin-bottom: 18px;">Consciencia VIBA</h2>
+<body class="inicio">
+    <!-- Letrero temporal. Se retira cuando termine el desarrollo y la construcción. -->
+    <p class="inicio-aviso-desarrollo" role="status">
+        <strong>En desarrollo y construcción</strong>
+        <span>Esta versión es temporal. El letrero se quitará más adelante.</span>
+    </p>
 
-        <form id="login-form">
-            <div class="form-group">
-                <label for="login-email">Correo Electrónico</label>
-                <input type="email" id="login-email" required placeholder="tu@correo.com">
+    <!-- Pantalla de inicio: acceso del equipo y botones públicos. -->
+    <main class="inicio-pantalla">
+        <!-- Columna izquierda en escritorio. En el teléfono queda arriba. -->
+        <section class="inicio-acceso">
+            <div class="inicio-acceso-caja">
+                <p class="inicio-kicker">Fundación ConscienciaVIBA</p>
+                <h1>Acceso del equipo</h1>
+                <p class="inicio-lead">Ingresa con tu cuenta para continuar en el sistema.</p>
+
+                <!-- Los identificadores no cambian: auth.js lee este formulario. -->
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Correo Electrónico</label>
+                        <input type="email" id="login-email" required placeholder="tu@correo.com" autocomplete="username" inputmode="email" enterkeyhint="next">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" enterkeyhint="go">
+                    </div>
+                    <button type="submit" class="btn-primary inicio-ingresar">Ingresar</button>
+                </form>
+
+                <!-- Mensaje de verificación o de error. Lo escribe js/auth.js. -->
+                <div id="auth-message" class="inicio-mensaje" role="status"></div>
             </div>
-            <div class="form-group">
-                <label for="login-password">Contraseña</label>
-                <input type="password" id="login-password" required placeholder="••••••••">
+        </section>
+
+        <!-- Columna derecha en escritorio. En el teléfono queda debajo del acceso. -->
+        <aside class="inicio-publico">
+            <div class="inicio-publico-caja">
+                <p class="inicio-kicker">Acceso público</p>
+                <h2>Solicitudes</h2>
+                <p class="inicio-publico-lead">Elige el formulario para iniciar una solicitud. No necesitas una cuenta del equipo.</p>
+                <div class="inicio-botones">
+                    <!-- Acceso público al formulario unificado. -->
+                    <a class="inicio-boton" href="ingreso.html">
+                        <span class="inicio-boton-kicker">Formulario unificado</span>
+                        <strong>Solicitar acompañamiento</strong>
+                        <span>Identificación, servicio y datos de la solicitud.</span>
+                    </a>
+                    <!-- Acceso público al formulario FeneSer. -->
+                    <a class="inicio-boton inicio-boton-feneser" href="ingreso-feneser.html">
+                        <span class="inicio-boton-kicker">FeneSer</span>
+                        <strong>Solicitud FeneSer</strong>
+                        <span>Acompañamiento en procesos de final de vida.</span>
+                    </a>
+                </div>
             </div>
-            <button type="submit" class="btn-primary" style="width: 100%;">Ingresar</button>
-        </form>
+        </aside>
+    </main>
 
-        <div id="auth-message" style="margin-top: 15px; font-size: 0.9rem; text-align: center;"></div>
+    <!-- El pie queda siempre debajo de las dos mitades, en escritorio y en el teléfono. -->
+    <footer class="auth-footer">
+        <img src="css/GO-DELTA.png" alt="Go-Delta" class="auth-footer-logo">
+        <span>© 2026 Go-Delta. Todos los derechos reservados.</span>
+    </footer>
 
-        <footer class="auth-footer">
-            <img src="css/GO-DELTA.png" alt="Go-Delta" class="auth-footer-logo">
-            <span>© 2026 Go-Delta. Todos los derechos reservados.</span>
-        </footer>
-    </div>
-
-    <script src="js/supabaseClient.js?v=20261106formsql"></script>
-    <script src="js/auth.js?v=20261203"></script>
+    <script src="js/supabaseClient.js?v=20261215fasef"></script>
+    <script src="js/auth.js?v=20261215fasef"></script>
 </body>
 </html>

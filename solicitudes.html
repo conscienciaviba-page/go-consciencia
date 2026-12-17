@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitudes · Consciencia VIBA</title>
+    <link rel="stylesheet" href="css/styles.css?v=20261215bloques">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabaseClient.js?v=20261215bloques"></script>
+    <script>
+        (async () => {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) window.location.replace('login.html');
+        })();
+    </script>
+</head>
+<body data-pagina="solicitudes">
+    <header id="app-header"></header>
+    <main class="container una-columna">
+        <section class="card">
+            <h2>Bandeja de procesos</h2>
+            <p class="lead">Cada solicitud entra como Recibida. El equipo la clasifica, la pasa a evaluación y registra el concepto. Esto no es historia clínica.</p>
+            <div class="form-grid filtros-bandeja">
+                <div class="form-group">
+                    <label for="filtro-busqueda">Buscar código, persona o alerta</label>
+                    <input type="text" id="filtro-busqueda" placeholder="SV-000002, documento o nombre">
+                </div>
+                <div class="form-group">
+                    <label for="filtro-estado">Estado</label>
+                    <select id="filtro-estado"></select>
+                </div>
+                <div class="form-group">
+                    <label for="filtro-origen">Origen</label>
+                    <select id="filtro-origen"></select>
+                </div>
+                <div class="form-group">
+                    <label for="filtro-frente">Frente</label>
+                    <select id="filtro-frente"></select>
+                </div>
+            </div>
+            <p id="aviso-sol" class="aviso"></p>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Código</th>
+                            <th>Origen</th>
+                            <th>Persona</th>
+                            <th>Frente</th>
+                            <th>Servicio</th>
+                            <th>Estado</th>
+                            <th>Alerta</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sol-body">
+                        <tr><td colspan="10">Cargando…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card" id="detalle-card" hidden>
+            <h2 id="detalle-titulo">Solicitud</h2>
+            <p class="lead" id="detalle-lead">Abre un proceso de la bandeja para clasificarlo y emitir concepto.</p>
+            <div class="detalle-grid" id="detalle-datos"></div>
+            <p id="detalle-acompanamiento" hidden>
+                <a href="acompanamiento.html">Continuar en Acompañamiento</a>
+            </p>
+            <p id="detalle-finanzas" hidden>
+                <a id="detalle-finanzas-enlace" href="finanzas.html">Abrir en Finanzas</a>
+            </p>
+
+            <h3>Personas vinculadas</h3>
+            <ul class="lista-simple" id="detalle-personas"></ul>
+
+            <h3>Respuestas del ingreso</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bloque</th>
+                            <th>Pregunta</th>
+                            <th>Respuesta</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detalle-respuestas">
+                        <tr><td colspan="3">Sin respuestas de ingreso.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Clasificación</h3>
+            <form id="clasif-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="clasif-frente">Frente *</label>
+                        <select id="clasif-frente" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="clasif-recomendado">Servicio recomendado *</label>
+                        <select id="clasif-recomendado" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="clasif-modalidad">Modalidad</label>
+                        <select id="clasif-modalidad"></select>
+                    </div>
+                    <div class="form-group full">
+                        <label for="clasif-alerta">Alerta administrativa</label>
+                        <input type="text" id="clasif-alerta" placeholder="Sin narrativa clínica">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary" id="btn-clasificar">Clasificar</button>
+                    <button type="button" class="btn-secondary" id="btn-evaluacion">Pasar a evaluación</button>
+                    <button type="button" class="btn-secondary" id="btn-cerrar-detalle">Cerrar detalle</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Evaluación / concepto</h2>
+            <p class="lead">Registro interno breve. El concepto usa el catálogo SI-VIBA. Si el concepto no queda pendiente, la solicitud pasa a Concepto emitido.</p>
+            <form id="eval-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="eval-solicitud">Solicitud *</label>
+                        <select id="eval-solicitud" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="eval-tipo">Tipo *</label>
+                        <select id="eval-tipo" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="eval-profesional">Profesional</label>
+                        <select id="eval-profesional"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="eval-concepto">Concepto *</label>
+                        <select id="eval-concepto" required></select>
+                    </div>
+                    <div class="form-group full">
+                        <label for="eval-resultado">Resultado breve</label>
+                        <input type="text" id="eval-resultado">
+                    </div>
+                    <div class="form-group full">
+                        <label for="eval-conducta">Conducta administrativa</label>
+                        <input type="text" id="eval-conducta" placeholder="Siguiente paso del proceso, sin relato clínico">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary">Registrar concepto</button>
+                </div>
+            </form>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Solicitud</th>
+                            <th>Tipo</th>
+                            <th>Concepto</th>
+                            <th>Profesional</th>
+                            <th>Fecha</th>
+                            <th>Resultado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eval-body">
+                        <tr><td colspan="6">Cargando…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 id="titulo-solicitud">Nueva solicitud interna</h2>
+            <p class="lead">Alta manual cuando el proceso no llega por el formulario público. Recibe código al guardar.</p>
+            <form id="sol-form">
+                <input type="hidden" id="sol-id">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="sol-persona">Persona beneficiaria *</label>
+                        <select id="sol-persona" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sol-origen">Origen</label>
+                        <select id="sol-origen"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sol-canal">Canal</label>
+                        <select id="sol-canal"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sol-frente">Frente *</label>
+                        <select id="sol-frente" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sol-servicio">Servicio solicitado *</label>
+                        <select id="sol-servicio" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sol-modalidad">Modalidad</label>
+                        <select id="sol-modalidad"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sol-estado">Estado</label>
+                        <select id="sol-estado"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="opcion-check"><input type="checkbox" id="sol-autoriza-datos"> Autoriza tratamiento de datos</label>
+                    </div>
+                    <div class="form-group">
+                        <label class="opcion-check"><input type="checkbox" id="sol-autoriza-inv"> Autoriza investigación</label>
+                    </div>
+                    <div class="form-group full">
+                        <label for="sol-alerta">Alerta administrativa</label>
+                        <input type="text" id="sol-alerta" placeholder="Sin narrativa clínica">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary" id="btn-guardar">Guardar</button>
+                    <button type="button" class="btn-secondary" id="btn-cancelar" style="display:none;">Cancelar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <script src="js/catalogos.js?v=20261215bloques"></script>
+    <script src="js/modelo.js?v=20261215bloques"></script>
+    <script src="js/nav.js?v=20261215bloques"></script>
+    <script src="js/auth.js?v=20261215bloques"></script>
+    <script src="js/ingreso-bloques.js?v=20261215bloques"></script>
+    <script src="js/solicitudes.js?v=20261215bloques"></script>
+</body>
+</html>

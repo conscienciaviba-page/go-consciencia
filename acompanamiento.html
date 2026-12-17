@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acompañamiento · Consciencia VIBA</title>
+    <link rel="stylesheet" href="css/styles.css?v=20261215fasef">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabaseClient.js?v=20261215fasef"></script>
+    <script>
+        (async () => {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) window.location.replace('login.html');
+        })();
+    </script>
+</head>
+<body data-pagina="acompanamiento">
+    <header id="app-header"></header>
+    <main class="container una-columna">
+        <section class="card">
+            <h2>Procesos en acompañamiento</h2>
+            <p class="lead">Entran los conceptos favorables. El equipo prepara, registra la intervención mínima, anota el seguimiento y cierra el proceso. Esto no es historia clínica.</p>
+            <div class="form-grid filtros-bandeja">
+                <div class="form-group">
+                    <label for="filtro-busqueda">Buscar código o persona</label>
+                    <input type="text" id="filtro-busqueda" placeholder="SV-000002 o nombre">
+                </div>
+                <div class="form-group">
+                    <label for="filtro-estado">Estado</label>
+                    <select id="filtro-estado"></select>
+                </div>
+                <div class="form-group">
+                    <label for="filtro-servicio">Servicio</label>
+                    <select id="filtro-servicio"></select>
+                </div>
+            </div>
+            <p id="aviso-aco" class="aviso"></p>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Persona</th>
+                            <th>Servicio</th>
+                            <th>Concepto</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="aco-body">
+                        <tr><td colspan="6">Cargando…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card" id="detalle-card" hidden>
+            <h2 id="detalle-titulo">Proceso</h2>
+            <p class="lead" id="detalle-lead">Abre un proceso para registrar la intervención.</p>
+            <div class="detalle-grid" id="detalle-datos"></div>
+            <div class="btn-group">
+                <button type="button" class="btn-primary" id="btn-preparacion">Pasar a preparación</button>
+                <button type="button" class="btn-secondary" id="btn-seguimiento">Pasar a seguimiento</button>
+                <button type="button" class="btn-secondary" id="btn-cerrar-detalle">Cerrar detalle</button>
+            </div>
+
+            <h3>Actividad de acompañamiento</h3>
+            <p class="lead">Registro breve: fecha, responsable, resultado y, si aplica, sustancia, dosis y vía. Sin relato clínico.</p>
+            <form id="act-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="act-tipo">Tipo *</label>
+                        <select id="act-tipo" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="act-fecha">Fecha *</label>
+                        <input type="date" id="act-fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="act-profesional">Responsable</label>
+                        <select id="act-profesional"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="act-taller">Taller, si aplica</label>
+                        <select id="act-taller"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="act-servicio">Servicio</label>
+                        <select id="act-servicio"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="act-modalidad">Modalidad</label>
+                        <select id="act-modalidad"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="act-sustancia">Sustancia</label>
+                        <select id="act-sustancia"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="act-dosis">Dosis</label>
+                        <input type="text" id="act-dosis" placeholder="Registro breve">
+                    </div>
+                    <div class="form-group">
+                        <label for="act-via">Vía</label>
+                        <select id="act-via"></select>
+                    </div>
+                    <div class="form-group full">
+                        <label for="act-resultado">Resultado breve</label>
+                        <input type="text" id="act-resultado" placeholder="Qué ocurrió, en una línea">
+                    </div>
+                    <div class="form-group full">
+                        <label class="opcion-check"><input type="checkbox" id="act-evento"> Hubo evento adverso</label>
+                    </div>
+                </div>
+                <div id="evento-campos" hidden>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="ev-tipo">Tipo de evento *</label>
+                            <input type="text" id="ev-tipo" placeholder="Náusea, ansiedad, otro">
+                        </div>
+                        <div class="form-group">
+                            <label for="ev-fecha">Fecha del evento</label>
+                            <input type="date" id="ev-fecha">
+                        </div>
+                        <div class="form-group">
+                            <label for="ev-gravedad">Gravedad</label>
+                            <select id="ev-gravedad"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ev-tiempo">Tiempo desde la ingesta</label>
+                            <input type="text" id="ev-tiempo" placeholder="30 minutos, 2 horas">
+                        </div>
+                        <div class="form-group full">
+                            <label for="ev-conducta">Conducta</label>
+                            <input type="text" id="ev-conducta" placeholder="Qué se hizo">
+                        </div>
+                        <div class="form-group full">
+                            <label for="ev-desenlace">Desenlace</label>
+                            <input type="text" id="ev-desenlace">
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary">Registrar actividad</button>
+                </div>
+            </form>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Responsable</th>
+                            <th>Servicio</th>
+                            <th>Resultado</th>
+                            <th>Evento adverso</th>
+                        </tr>
+                    </thead>
+                    <tbody id="act-body">
+                        <tr><td colspan="6">Sin actividades.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Eventos adversos</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Gravedad</th>
+                            <th>Tiempo</th>
+                            <th>Conducta</th>
+                            <th>Desenlace</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ev-body">
+                        <tr><td colspan="6">Sin eventos adversos.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Seguimiento</h3>
+            <form id="seg-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="seg-fecha">Fecha *</label>
+                        <input type="date" id="seg-fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="seg-profesional">Responsable</label>
+                        <select id="seg-profesional"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="seg-requiere">Requiere otro seguimiento</label>
+                        <select id="seg-requiere"></select>
+                    </div>
+                    <div class="form-group full">
+                        <label for="seg-evolucion">Evolución breve</label>
+                        <input type="text" id="seg-evolucion">
+                    </div>
+                    <div class="form-group full">
+                        <label for="seg-resultado">Resultado</label>
+                        <input type="text" id="seg-resultado">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary">Registrar seguimiento</button>
+                </div>
+            </form>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Responsable</th>
+                            <th>Evolución</th>
+                            <th>Resultado</th>
+                            <th>Otro seguimiento</th>
+                        </tr>
+                    </thead>
+                    <tbody id="seg-body">
+                        <tr><td colspan="5">Sin seguimientos.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Cierre del proceso</h3>
+            <form id="cierre-form">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="cierre-motivo">Motivo de cierre *</label>
+                        <input type="text" id="cierre-motivo" placeholder="Cierre, remisión o seguimiento adicional">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary" id="btn-cerrar-proceso">Cerrar proceso</button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <script src="js/catalogos.js?v=20261215fasef"></script>
+    <script src="js/modelo.js?v=20261215fasef"></script>
+    <script src="js/nav.js?v=20261215fasef"></script>
+    <script src="js/auth.js?v=20261215fasef"></script>
+    <script src="js/acompanamiento.js?v=20261215fasef"></script>
+</body>
+</html>

@@ -201,6 +201,36 @@ th {
     font-weight: 700;
 }
 
+.filtros-bandeja { margin-bottom: 8px; }
+.estado-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: #E7E1D4;
+    color: var(--olive);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+.fila-activa { background: #F7F1E6; }
+.detalle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px 16px;
+    margin: 12px 0 18px;
+}
+.detalle-item span {
+    display: block;
+    font-size: 0.78rem;
+    color: #6b6658;
+}
+.detalle-item strong { font-size: 0.95rem; }
+.lista-simple {
+    margin: 8px 0 16px 18px;
+}
+#detalle-card h3 { margin-top: 16px; }
+#detalle-acompanamiento { margin: 0 0 12px; }
+#detalle-acompanamiento a { color: var(--olive); font-weight: 600; }
+
 .actions-cell {
     white-space: nowrap;
 }
@@ -210,12 +240,425 @@ th {
 }
 
 /* =======================================================
-   ESTILOS PARA EL MÓDULO DE AUTENTICACIÓN
+   INICIO: acceso del equipo y botones públicos
+   El diseño usa solo CSS nativo. Android e iOS lo interpretan
+   sin una biblioteca extra que pueda alterar el resto de la app.
    ======================================================= */
-   .auth-container {
+
+/* La pantalla ocupa el alto visible, incluido el de los navegadores móviles. */
+body.inicio {
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: #f7f3ec;
+    overflow-x: hidden;
+}
+
+/* Letrero temporal de desarrollo. Queda arriba de las dos mitades y del pie. */
+.inicio-aviso-desarrollo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px 16px;
+    width: 100%;
+    padding:
+        max(12px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        12px
+        max(20px, env(safe-area-inset-left));
+    background: var(--olive);
+    color: #f7f3ec;
+    text-align: center;
+}
+
+.inicio-aviso-desarrollo strong {
+    font-size: 0.98rem;
+    letter-spacing: 0.04em;
+}
+
+.inicio-aviso-desarrollo span {
+    font-size: 0.92rem;
+    color: var(--sand);
+}
+
+/* Las dos mitades ocupan el espacio libre. El pie queda debajo de ambas. */
+.inicio-pantalla {
+    flex: 1 0 auto;
+    display: grid;
+    grid-template-columns: minmax(320px, 0.9fr) minmax(320px, 1.1fr);
+    align-items: stretch;
+}
+
+/* Columna del formulario. El relleno respeta la muesca y la barra inferior. */
+.inicio-acceso {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding:
+        max(48px, env(safe-area-inset-top))
+        max(56px, env(safe-area-inset-right))
+        28px
+        max(56px, env(safe-area-inset-left));
+    background: #fffdf9;
+    border-right: 1px solid var(--border-color);
+}
+
+.inicio-acceso-caja,
+.inicio-publico-caja {
+    width: min(100%, 420px);
+    margin: 0 auto;
+}
+
+.inicio-publico-caja {
+    width: min(100%, 520px);
+    margin: 0;
+}
+
+/* Etiqueta corta sobre cada bloque. */
+.inicio-kicker {
+    margin: 0 0 10px;
+    color: var(--success);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.inicio-acceso h1 {
+    margin: 0 0 8px;
+    color: var(--olive);
+    font-size: clamp(1.7rem, 2.4vw, 2rem);
+    line-height: 1.15;
+    font-weight: 700;
+}
+
+.inicio-lead,
+.inicio-publico-lead {
+    margin: 0 0 28px;
+    color: #5c574a;
+    font-size: 0.98rem;
+}
+
+/* 16 px evita el zoom automático de iOS al enfocar un campo. */
+.inicio .form-group input {
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 16px;
+}
+
+.inicio .form-group input:focus {
+    outline: 2px solid var(--sand);
+    outline-offset: 1px;
+    border-color: var(--olive);
+}
+
+/* Área táctil amplia para el botón de ingreso. */
+.inicio-ingresar {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 6px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    letter-spacing: 0.02em;
+    font-size: 16px;
+    touch-action: manipulation;
+}
+
+.inicio-mensaje {
+    min-height: 1.3em;
+    margin-top: 14px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Panel de las dos solicitudes públicas. */
+.inicio-publico {
+    display: flex;
+    align-items: center;
+    padding:
+        max(56px, env(safe-area-inset-top))
+        max(56px, env(safe-area-inset-right))
+        40px
+        max(56px, env(safe-area-inset-left));
+    background: var(--olive);
+    color: #F0EAE0;
+}
+
+.inicio-publico .inicio-kicker {
+    color: var(--sand);
+}
+
+.inicio-publico h2 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: clamp(1.7rem, 2.6vw, 2.1rem);
+    line-height: 1.1;
+}
+
+.inicio-publico-lead {
+    color: #e7dfd2;
+    max-width: 36ch;
+}
+
+.inicio-botones {
+    display: grid;
+    gap: 14px;
+}
+
+/* Cada enlace se presenta como botón, con altura cómoda para el dedo. */
+.inicio-boton {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 48px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: #fffdf9;
+    color: var(--olive);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.18s ease, background 0.18s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.inicio-boton:hover,
+.inicio-boton:focus-visible {
+    background: #fff;
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.inicio-boton:focus-visible {
+    outline: 2px solid var(--sand);
+    outline-offset: 3px;
+}
+
+.inicio-boton-kicker {
+    color: var(--success);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.inicio-boton strong {
+    font-size: 1.15rem;
+    line-height: 1.25;
+}
+
+.inicio-boton span:last-child {
+    color: #5c574a;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.inicio-boton-feneser {
+    background: transparent;
+    color: #F0EAE0;
+    border-color: rgba(215, 177, 142, 0.7);
+}
+
+.inicio-boton-feneser:hover,
+.inicio-boton-feneser:focus-visible {
+    background: rgba(255, 253, 249, 0.08);
+}
+
+.inicio-boton-feneser .inicio-boton-kicker,
+.inicio-boton-feneser span:last-child {
+    color: var(--sand);
+}
+
+/* Pie a todo el ancho, siempre debajo de las dos mitades. */
+.inicio .auth-footer {
+    width: 100%;
+    margin: 0;
+    padding:
+        14px
+        max(20px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
+    border-top: 1px solid var(--border-color);
+    background: #fffdf9;
+}
+
+/* En pantallas táctiles el botón no se desplaza al pasar el dedo. */
+@media (hover: none) {
+    .inicio-boton:hover,
+    .inicio-boton:focus-visible {
+        transform: none;
+    }
+}
+
+/* Teléfono y tableta estrecha: el acceso queda arriba y los botones debajo. */
+@media (max-width: 860px) {
+    .inicio-pantalla {
+        grid-template-columns: 1fr;
+    }
+
+    .inicio-acceso {
+        justify-content: flex-start;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-color);
+        padding:
+            28px
+            max(20px, env(safe-area-inset-right))
+            24px
+            max(20px, env(safe-area-inset-left));
+    }
+
+    .inicio-publico {
+        align-items: flex-start;
+        padding:
+            28px
+            max(20px, env(safe-area-inset-right))
+            28px
+            max(20px, env(safe-area-inset-left));
+    }
+
+    .inicio-acceso-caja,
+    .inicio-publico-caja {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .inicio-lead,
+    .inicio-publico-lead {
+        margin-bottom: 20px;
+    }
+
+    .inicio-publico-lead {
+        max-width: none;
+    }
+}
+
+/* Teléfonos angostos: se reduce el espacio sin achicar el área táctil. */
+@media (max-width: 420px) {
+    .inicio-acceso h1,
+    .inicio-publico h2 {
+        font-size: 1.55rem;
+    }
+
+    .inicio-boton {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .inicio-kicker {
+        letter-spacing: 0.08em;
+    }
+
+    .inicio-aviso-desarrollo {
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+    }
+}
+
+/* Formularios públicos en el teléfono: campos de 16 px y márgenes seguros. */
+@media (max-width: 860px) {
+    body.ingreso-publico {
+        padding:
+            max(16px, env(safe-area-inset-top))
+            max(14px, env(safe-area-inset-right))
+            max(20px, env(safe-area-inset-bottom))
+            max(14px, env(safe-area-inset-left));
+    }
+
+    body.ingreso-publico input,
+    body.ingreso-publico select,
+    body.ingreso-publico textarea {
+        font-size: 16px;
+    }
+
+    body.ingreso-publico button,
+    body.ingreso-publico .ingreso-enlaces a {
+        min-height: 44px;
+        touch-action: manipulation;
+    }
+}
+
+.auth-container {
     max-width: 420px;
     margin: 60px auto;
 }
+
+.auth-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 18px;
+    text-align: center;
+}
+
+.auth-links a {
+    color: var(--olive);
+    font-weight: 600;
+}
+
+.ingreso-header {
+    background-color: var(--olive);
+    color: #F0EAE0;
+    padding: 16px 22px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.ingreso-header a { color: #F0EAE0; font-weight: 600; }
+.ingreso-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+#detalle-finanzas { margin: 0 0 12px; }
+#detalle-finanzas a { color: var(--olive); font-weight: 600; }
+.ingreso-main { max-width: 820px; }
+.ingreso-pasos {
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+    flex-wrap: wrap;
+}
+.ingreso-pasos li {
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: #E7E1D4;
+    font-size: 0.85rem;
+}
+.ingreso-pasos li.activo { background: var(--olive); color: #F0EAE0; }
+.autorizacion-texto { font-size: 0.92rem; color: #5c574a; margin-bottom: 12px; }
+.codigo-publico { font-size: 1.4rem; font-weight: 700; color: var(--olive); }
+.ingreso-volver { margin-top: 16px; }
+.ingreso-volver a { color: var(--olive); font-weight: 600; }
+.ingreso-publico .form-group input,
+.ingreso-publico .form-group select,
+.ingreso-publico textarea { width: 100%; }
+.ingreso-pregunta { margin: 0 0 18px; }
+.ingreso-pregunta h4 { margin: 0 0 6px; font-size: 1rem; }
+.ingreso-ayuda, .ingreso-nota { color: #5c574a; font-size: 0.92rem; margin: 0 0 8px; }
+.ingreso-pregunta textarea {
+    width: 100%;
+    min-height: 84px;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font: inherit;
+}
+.who5-fila { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+.who5-fila p { margin: 0 0 4px; font-weight: 600; }
 
 .auth-footer {
     display: flex;
@@ -364,6 +807,13 @@ tr.fila-activa td { background: var(--bg-main); }
     font-weight: 500;
 }
 
+.opcion-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    margin: 6px 0;
+}
 .opcion-check input { width: auto; }
 
 .sustancia-fila {

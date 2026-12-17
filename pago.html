@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Reportar pago · Consciencia VIBA</title>
+    <link rel="stylesheet" href="css/styles.css?v=20261216movil">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabaseClient.js?v=20261215fasef"></script>
+</head>
+<body class="ingreso-publico">
+    <header class="ingreso-header">
+        <div class="brand">
+            <strong>Consciencia VIBA</strong>
+            <span>Reporte de pago y donación</span>
+        </div>
+        <nav class="ingreso-enlaces">
+            <a href="login.html">Regresar al inicio</a>
+            <a href="ingreso.html">Solicitud</a>
+            <a href="ingreso-feneser.html">FeneSer</a>
+        </nav>
+    </header>
+    <main class="container una-columna ingreso-main">
+        <section class="card">
+            <h2>Ya realicé un pago</h2>
+            <p class="lead">Usa el código de tu solicitud. No hace falta volver a escribir nombre ni documento. Administración verifica el movimiento antes de actualizar el saldo.</p>
+            <p id="aviso-pago" class="aviso"></p>
+            <form id="pago-publico-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pub-codigo">Código de solicitud *</label>
+                        <input type="text" id="pub-codigo" placeholder="SV-000002" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pub-medio">Medio *</label>
+                        <select id="pub-medio" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pub-fecha">Fecha *</label>
+                        <input type="date" id="pub-fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pub-valor">Valor COP *</label>
+                        <input type="number" id="pub-valor" min="1" step="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pub-comision">Comisión, si la conoces</label>
+                        <input type="number" id="pub-comision" min="0" step="1" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="pub-referencia">Referencia o identificador</label>
+                        <input type="text" id="pub-referencia">
+                    </div>
+                    <div class="form-group">
+                        <label for="pub-cuenta">Cuenta o llave receptora</label>
+                        <input type="text" id="pub-cuenta">
+                    </div>
+                    <div class="form-group">
+                        <label for="pub-responsable">Quién recibió el efectivo</label>
+                        <input type="text" id="pub-responsable">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary">Enviar reporte</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Donación</h2>
+            <p class="lead">Registro breve. No requiere una solicitud de acompañamiento.</p>
+            <p id="aviso-don" class="aviso"></p>
+            <form id="don-publico-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="don-nombre">Nombre *</label>
+                        <input type="text" id="don-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="don-documento">Documento</label>
+                        <input type="text" id="don-documento">
+                    </div>
+                    <div class="form-group">
+                        <label for="don-email">Correo</label>
+                        <input type="email" id="don-email">
+                    </div>
+                    <div class="form-group">
+                        <label for="don-medio">Medio *</label>
+                        <select id="don-medio" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="don-fecha">Fecha *</label>
+                        <input type="date" id="don-fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="don-valor">Valor COP *</label>
+                        <input type="number" id="don-valor" min="1" step="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="don-referencia">Referencia</label>
+                        <input type="text" id="don-referencia">
+                    </div>
+                    <div class="form-group">
+                        <label for="don-responsable">Quién recibió el efectivo</label>
+                        <input type="text" id="don-responsable">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary">Enviar donación</button>
+                </div>
+            </form>
+            <p class="ingreso-volver"><a href="login.html">Regresar al inicio</a></p>
+        </section>
+    </main>
+    <script src="js/catalogos.js?v=20261215fasef"></script>
+    <script src="js/auth.js?v=20261215fasef"></script>
+    <script src="js/pago.js?v=20261215fasef"></script>
+</body>
+</html>
