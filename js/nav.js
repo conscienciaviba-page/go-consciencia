@@ -22,8 +22,8 @@
 
     header.innerHTML =
         '<div class="brand">' +
-            '<strong>Consciencia VIBA</strong>' +
-            '<span>Datos de acompañamiento</span>' +
+            '<strong>SI-VIBA</strong>' +
+            '<span>Sistema Integral de Información y Gestión de ConscienciaVIBA</span>' +
         '</div>' +
         '<nav>' + nav + '</nav>';
 })();

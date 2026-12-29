@@ -45,7 +45,10 @@ header {
 .brand {
     display: flex;
     flex-direction: column;
-    line-height: 1.2;
+    line-height: 1.25;
+    min-width: 0;
+    /* El nombre completo puede ocupar el ancho del encabezado sin empujar el menú. */
+    max-width: min(100%, 34rem);
 }
 
 .brand strong {
@@ -55,6 +58,7 @@ header {
 
 .brand span {
     font-size: 0.78rem;
+    line-height: 1.35;
     color: var(--sand);
 }
 
@@ -327,15 +331,42 @@ body.inicio {
     text-transform: uppercase;
 }
 
-.inicio-acceso h1 {
-    margin: 0 0 8px;
+/* Nombre corto del sistema, debajo de la Fundación. */
+.inicio-sistema {
+    margin: 0 0 6px;
     color: var(--olive);
-    font-size: clamp(1.7rem, 2.4vw, 2rem);
-    line-height: 1.15;
+    font-size: 1.45rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
 }
 
-.inicio-lead,
+/* Nombre completo. En el teléfono puede pasar a dos líneas. */
+.inicio-sistema-nombre {
+    margin: 0 0 28px;
+    color: #5c574a;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Los tres títulos del acceso quedan justificados a la izquierda, sobre el formulario. */
+.inicio-acceso .inicio-kicker,
+.inicio-acceso .inicio-sistema,
+.inicio-acceso h1.inicio-sistema,
+.inicio-sistema-nombre {
+    text-align: left;
+}
+
+/* El nombre del sistema es el título de la pantalla de inicio. */
+.inicio-acceso h1.inicio-sistema {
+    margin: 0 0 6px;
+    color: var(--olive);
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+}
+
 .inicio-publico-lead {
     margin: 0 0 28px;
     color: #5c574a;
@@ -528,9 +559,12 @@ body.inicio {
         margin-right: 0;
     }
 
-    .inicio-lead,
     .inicio-publico-lead {
         margin-bottom: 20px;
+    }
+
+    .inicio-sistema-nombre {
+        margin-bottom: 22px;
     }
 
     .inicio-publico-lead {
@@ -540,9 +574,17 @@ body.inicio {
 
 /* Teléfonos angostos: se reduce el espacio sin achicar el área táctil. */
 @media (max-width: 420px) {
-    .inicio-acceso h1,
     .inicio-publico h2 {
         font-size: 1.55rem;
+    }
+
+    .inicio-sistema,
+    .inicio-acceso h1.inicio-sistema {
+        font-size: 1.3rem;
+    }
+
+    .inicio-sistema-nombre {
+        margin-bottom: 20px;
     }
 
     .inicio-boton {
